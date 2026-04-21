@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="SativusCrocus — Liquid Glass banner">
+  <defs>
+    <!-- Deep indigo → violet background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#1A0A4A"/>
+      <stop offset="55%"  stop-color="#2A0F63"/>
+      <stop offset="100%" stop-color="#0B0620"/>
+    </linearGradient>
+
+    <!-- Multicolor nebula sheen -->
+    <radialGradient id="sheenA" cx="18%" cy="10%" r="55%">
+      <stop offset="0%"   stop-color="#C4B5FD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheenB" cx="88%" cy="20%" r="50%">
+      <stop offset="0%"   stop-color="#EC4899" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheenC" cx="50%" cy="115%" r="70%">
+      <stop offset="0%"   stop-color="#60A5FA" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bright lavender core -->
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#F5F3FF"/>
+      <stop offset="55%"  stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.15"/>
+    </radialGradient>
+
+    <!-- Star field pattern -->
+    <pattern id="stars" x="0" y="0" width="140" height="140" patternUnits="userSpaceOnUse">
+      <circle cx="12"  cy="18"  r="0.6" fill="#DDD6FE" opacity="0.55"/>
+      <circle cx="96"  cy="34"  r="0.8" fill="#F5F3FF" opacity="0.85"/>
+      <circle cx="64"  cy="84"  r="0.5" fill="#C4B5FD" opacity="0.6"/>
+      <circle cx="120" cy="112" r="0.55" fill="#EC4899" opacity="0.6"/>
+      <circle cx="28"  cy="118" r="0.7" fill="#60A5FA" opacity="0.55"/>
+      <circle cx="78"  cy="10"  r="0.4" fill="#A78BFA" opacity="0.7"/>
+    </pattern>
+
+    <!-- Pulsing core animation -->
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Chassis -->
+  <rect width="1280" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#sheenA)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#sheenB)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#sheenC)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#stars)"/>
+
+  <!-- Petal gradients (crocus sigil) -->
+  <defs>
+    <linearGradient id="heroPetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#EC4899"/>
+      <stop offset="55%"  stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="heroPetalHi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#F5F3FF" stop-opacity="0.72"/>
+      <stop offset="60%"  stop-color="#DDD6FE" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+    <g id="heroPetalShape">
+      <path d="M 0 0
+               C -20 -28 -20 -78 0 -120
+               C  20 -78  20 -28  0 0 Z"
+            fill="url(#heroPetal)"
+            stroke="#F5F3FF" stroke-opacity="0.30" stroke-width="1"/>
+      <path d="M 0 -6
+               C -11 -34 -11 -76 0 -112
+               C  11 -76  11 -34  0 -6 Z"
+            fill="url(#heroPetalHi)"/>
+      <line x1="0" y1="-8" x2="0" y2="-108" stroke="#F5F3FF" stroke-opacity="0.5" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <!-- Hero sigil on the left: crocus inside orbital rings -->
+  <g transform="translate(190 180)">
+    <!-- Faint orbital rings (protocol accent) -->
+    <g fill="none" stroke-linecap="round">
+      <ellipse cx="0" cy="0" rx="130" ry="44" stroke="#A78BFA" stroke-width="1.8" opacity="0.50">
+        <animateTransform attributeName="transform" type="rotate" from="0"   to="360" dur="28s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="130" ry="44" stroke="#EC4899" stroke-width="1.6" opacity="0.40" transform="rotate(60)">
+        <animateTransform attributeName="transform" type="rotate" from="60"  to="420" dur="22s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="130" ry="44" stroke="#60A5FA" stroke-width="1.6" opacity="0.40" transform="rotate(-60)">
+        <animateTransform attributeName="transform" type="rotate" from="-60" to="300" dur="34s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Six-petal crocus -->
+    <g filter="url(#softGlow)">
+      <g opacity="0.9">
+        <use href="#heroPetalShape" transform="rotate(30)  scale(0.82)"/>
+        <use href="#heroPetalShape" transform="rotate(150) scale(0.82)"/>
+        <use href="#heroPetalShape" transform="rotate(270) scale(0.82)"/>
+      </g>
+      <g>
+        <use href="#heroPetalShape" transform="rotate(0)"/>
+        <use href="#heroPetalShape" transform="rotate(120)"/>
+        <use href="#heroPetalShape" transform="rotate(240)"/>
+      </g>
+    </g>
+
+    <!-- Stigma core -->
+    <circle cx="0" cy="0" r="20" fill="url(#core)" filter="url(#softGlow)">
+      <animate attributeName="r" values="20;23;20" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#F5F3FF" stroke-opacity="0.55" stroke-width="1"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(400 110)">
+    <text x="0" y="0"
+          font-family="'Syne', ui-sans-serif, sans-serif"
+          font-size="70"
+          font-weight="700"
+          letter-spacing="4"
+          fill="#F5F3FF">Sativus<tspan fill="#C4B5FD">Crocus</tspan></text>
+
+    <text x="4" y="46"
+          font-family="'JetBrains Mono', ui-monospace, monospace"
+          font-size="15"
+          font-weight="500"
+          letter-spacing="6"
+          fill="#A78BFA">PROTOCOL&#160;ENGINEER · VERIFIABLE&#160;SYSTEMS</text>
+
+    <text x="4" y="100"
+          font-family="'JetBrains Mono', ui-monospace, monospace"
+          font-size="13"
+          letter-spacing="2"
+          fill="#DDD6FE" fill-opacity="0.78">Bitcoin&#160;·&#160;Solana&#160;·&#160;Base&#160;·&#160;Ethereum&#160;·&#160;ZK</text>
+
+    <!-- Underline accent -->
+    <line x1="4" y1="122" x2="360" y2="122" stroke="#A78BFA" stroke-width="1" opacity="0.35"/>
+    <line x1="4" y1="122" x2="110" y2="122" stroke="#EC4899" stroke-width="1.8" opacity="0.95"/>
+
+    <!-- Pills row -->
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="2.5" font-weight="600">
+      <g transform="translate(4 150)">
+        <rect width="108" height="26" rx="13" fill="rgba(40,22,92,0.6)" stroke="#A78BFA" stroke-opacity="0.55"/>
+        <text x="54" y="17" text-anchor="middle" fill="#DDD6FE">R3F · GSAP</text>
+      </g>
+      <g transform="translate(120 150)">
+        <rect width="108" height="26" rx="13" fill="rgba(40,22,92,0.6)" stroke="#EC4899" stroke-opacity="0.55"/>
+        <text x="54" y="17" text-anchor="middle" fill="#FBCFE8">ZK · Noir</text>
+      </g>
+      <g transform="translate(236 150)">
+        <rect width="140" height="26" rx="13" fill="rgba(40,22,92,0.6)" stroke="#60A5FA" stroke-opacity="0.55"/>
+        <text x="70" y="17" text-anchor="middle" fill="#BFDBFE">Solana · Anchor</text>
+      </g>
+      <g transform="translate(384 150)">
+        <rect width="128" height="26" rx="13" fill="rgba(40,22,92,0.6)" stroke="#DDD6FE" stroke-opacity="0.40"/>
+        <text x="64" y="17" text-anchor="middle" fill="#F5F3FF">Rust · TS · GLSL</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom edge highlight -->
+  <rect x="0" y="358" width="1280" height="2" fill="url(#sheenB)" opacity="0.8"/>
+</svg>
